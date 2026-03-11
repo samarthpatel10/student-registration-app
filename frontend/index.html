@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Course Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <h1>UniRegister</h1>
+        <div class="nav-links" id="nav-links">
+            <button onclick="showPage('login-page')">Login</button>
+            <button onclick="showPage('register-page')">Register</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Login Page -->
+        <div id="login-page" class="page">
+            <div class="auth-container">
+                <h2>Student Login</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label>Student ID</label>
+                        <input type="text" id="login-id" placeholder="STU001" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-pass" placeholder="******" required>
+                    </div>
+                    <p class="error-msg" id="login-error"></p>
+                    <button type="submit" class="btn-primary">Log In</button>
+                </form>
+                <div class="toggle-link">
+                    New student? <a onclick="showPage('register-page')">Register here</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="register-page" class="page hidden">
+            <div class="auth-container">
+                <h2>Student Registration</h2>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="reg-name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Student ID</label>
+                        <input type="text" id="reg-id" placeholder="STU002" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="reg-email" placeholder="student@university.edu" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="reg-pass" placeholder="******" required>
+                    </div>
+                    <p class="error-msg" id="register-error"></p>
+                    <button type="submit" class="btn-primary">Create Account</button>
+                </form>
+                <div class="toggle-link">
+                    Already have an account? <a onclick="showPage('login-page')">Log In</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page hidden">
+            <div class="dashboard-header">
+                <h2>Welcome, <span id="user-name-display">Student</span></h2>
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+
+            <h3>Available Courses</h3>
+            <div id="course-list" class="course-grid">
+                <!-- Courses will be loaded here -->
+            </div>
+
+            <h3>My Enrolled Courses</h3>
+            <div id="enrolled-list" class="course-grid">
+                <!-- Enrolled courses will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
